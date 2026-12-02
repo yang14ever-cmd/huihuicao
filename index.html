@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>灰灰草 · 插画作品集</title>
+  <meta name="description" content="灰灰草的插画作品集，收录 Q 版角色、甜点场景和角色立绘。点击作品查看原图与局部特写。">
+  <style>
+    :root {
+      --paper: #fffcf5;
+      --ink: #30243c;
+      --soft-ink: #65566b;
+      --purple: #52406c;
+      --line: #ded4de;
+      --lavender: #efebf8;
+      --yellow: #fff5d8;
+      --peach: #fff0e8;
+      --serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, Georgia, serif;
+      --sans: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.7 var(--sans); }
+    body:has(dialog[open]) { overflow: hidden; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid #7456af; outline-offset: 4px; }
+    .shell { width: min(75rem, calc(100% - 6rem)); margin-inline: auto; }
+
+    .header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 5rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .wordmark { display: inline-flex; align-items: center; gap: .75rem; font: 700 1.35rem/1 var(--serif); }
+    .wordmark::before {
+      content: "✿"; display: grid; place-items: center; width: 2rem; height: 2rem;
+      border-radius: 50%; background: #efe7f4; color: var(--purple); font: 1.2rem/1 var(--sans);
+    }
+    .navigation { display: flex; align-items: center; gap: clamp(.85rem, 3vw, 2rem); }
+    .nav-work { font-size: .9rem; color: var(--soft-ink); }
+    .nav-work:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .3rem; }
+    .pill {
+      display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center;
+      width: fit-content; padding: .55rem 1.2rem; border: 1px solid var(--purple); border-radius: 100vw;
+      font-size: .9rem; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .pill-full { background: var(--purple); color: white; }
+    .pill-full:hover { background: #382a4d; }
+    .pill-outline:hover { background: var(--lavender); }
+
+    .hero {
+      display: grid; grid-template-columns: minmax(15rem, .75fr) minmax(0, 1.25fr);
+      align-items: center; gap: clamp(2rem, 5vw, 5.25rem); padding-block: 3.75rem 4.5rem;
+    }
+    .hero-copy h1 { font-size: clamp(2.8rem, 5.5vw, 5.3rem); letter-spacing: -.065em; font-weight: 700; }
+    .hero-copy h1 span { color: var(--purple); }
+    .hero-copy p { margin-top: 1.35rem; color: var(--soft-ink); }
+    .hero-copy .pill { margin-top: 1.8rem; }
+    .berry-sprig {
+      position: relative; display: block; width: 7rem; height: 3.5rem; margin-top: 1.05rem;
+      color: #a58cbb; pointer-events: none;
+    }
+    .berry-sprig::before {
+      content: ""; position: absolute; left: .13rem; top: .73rem; width: 5.65rem; height: 1.85rem;
+      border-bottom: 1px solid; border-radius: 0 0 70% 21%; transform: rotate(-18deg);
+    }
+    .sprig-leaf, .sprig-berry { position: absolute; border: 1px solid; }
+    .sprig-leaf { width: 1.65rem; height: .7rem; border-radius: 90% 7% 90% 7%; }
+    .sprig-leaf-first { left: 1.65rem; top: 1.59rem; transform: rotate(-118deg); }
+    .sprig-leaf-second { left: 2.75rem; top: 2.47rem; transform: rotate(16deg); }
+    .sprig-berry { width: .9rem; height: .85rem; border-radius: 48% 48% 45% 52%; background: #f4edf8; }
+    .sprig-berry::after { content: "✧"; position: absolute; top: -.4rem; left: .12rem; font-size: .55rem; }
+    .sprig-berry-left { left: 4.05rem; top: 1.2rem; transform: rotate(-23deg); }
+    .sprig-berry-top { left: 4.85rem; top: .62rem; transform: rotate(18deg); }
+    .sprig-berry-right { left: 5.47rem; top: 1.38rem; transform: rotate(33deg); }
+    .hero-art { min-width: 0; }
+    .hero-art .art-button { aspect-ratio: 1.12; background: #ece7f8; padding: 1.1rem 1.35rem; }
+
+    .art-button {
+      position: relative; display: grid; place-items: center; width: 100%; padding: 0;
+      border: 1px solid var(--line); border-radius: 1.15rem; overflow: hidden; cursor: zoom-in;
+      isolation: isolate;
+    }
+    .art-button img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .art-button::after {
+      content: "+"; position: absolute; right: .7rem; bottom: .7rem; display: grid; place-items: center;
+      width: 2rem; height: 2rem; border: 1px solid var(--line); border-radius: 50%; background: var(--paper);
+      color: var(--purple); line-height: 1; pointer-events: none;
+    }
+    .art-button:hover::after { background: var(--purple); color: white; border-color: var(--purple); }
+    .caption { margin-top: .75rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .7rem; }
+    .caption strong { font-weight: 600; }
+    .caption span { color: var(--soft-ink); font-size: .9rem; }
+
+    .works { padding-block: 2.8rem 4.5rem; scroll-margin-top: 1.5rem; }
+    .works h2, .commission h2 { font-size: clamp(1.85rem, 4vw, 3rem); }
+    .works h2 { display: flex; align-items: center; gap: clamp(.9rem, 4vw, 2.2rem); }
+    .works h2::after {
+      content: ""; flex: 1; height: 1px; min-width: 1rem;
+      background: linear-gradient(to right, #af97c5, var(--line) 80%, transparent);
+    }
+    .art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 3.5vw, 2.5rem); margin-top: 1.65rem; }
+    .art-grid .art-button { aspect-ratio: 1.05; padding: .7rem; }
+    .art-grid .warm .art-button { background: var(--yellow); }
+    .art-grid .tea .art-button { background: var(--peach); }
+    .art-grid .tea img { border-radius: .6rem; }
+    .character {
+      display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: center;
+      gap: clamp(1.5rem, 6vw, 5rem); margin-top: clamp(2.4rem, 7vw, 5rem);
+      padding: clamp(1.35rem, 5vw, 3rem); border: 1px solid #e8ddce; border-radius: 1.25rem; background: #faf2e7;
+    }
+    .character h3 { font-size: clamp(1.55rem, 4vw, 2.5rem); }
+    .character-copy p { color: var(--soft-ink); margin-block: .8rem 1.15rem; }
+    .character .art-button { width: min(100%, 23rem); aspect-ratio: 1447 / 2048; margin-inline: auto; background: #f8edde; }
+    .character .art-button img { object-fit: contain; }
+
+    .commission {
+      display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); align-items: baseline; gap: 1rem 2rem;
+      margin-bottom: 4rem; padding: clamp(1.25rem, 4vw, 2.7rem);
+      border: 1px solid var(--line); border-radius: 1.2rem; background: var(--lavender);
+      scroll-margin-top: 1.5rem;
+    }
+    .commission .contact { display: block; margin-bottom: .35rem; color: var(--ink); }
+    .contact strong { color: var(--purple); font-weight: 700; }
+    .commission p { color: var(--soft-ink); }
+    .footer { border-top: 1px solid var(--line); }
+    .footer .shell { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.3rem; color: var(--soft-ink); font-size: .875rem; }
+    .footer a:hover { text-decoration: underline; }
+
+    [hidden] { display: none !important; }
+    .viewer { width: min(96vw, 68rem); max-width: none; max-height: 94dvh; padding: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); }
+    .viewer::backdrop { background: #251a32df; }
+    .viewer-inner { display: flex; flex-direction: column; padding: .75rem 1rem 1rem; gap: .7rem; }
+    .viewer-head, .viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+    .viewer-head h2 { font: 600 1rem/1.3 var(--sans); }
+    .viewer .pill { background: transparent; padding: .45rem .8rem; min-height: 2.6rem; }
+    .viewer .pill:hover { background: var(--lavender); }
+    .viewer-views { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+    .viewer-views .pill { min-height: 2.45rem; border-color: #b8a5c7; }
+    .viewer-views .pill[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: white; }
+    .viewer-artwork { overflow: hidden; border-radius: .55rem; background: white; }
+    .viewer-image { display: block; width: 100%; height: auto; max-height: max(9rem, calc(93dvh - 11.5rem)); object-fit: contain; }
+    .viewer-artwork.is-detail {
+      position: relative; width: min(100%, 38rem, max(9rem, calc(93dvh - 11.5rem)));
+      align-self: center; aspect-ratio: 1;
+    }
+    .viewer-artwork.is-detail .viewer-image {
+      position: absolute; left: var(--crop-left); top: var(--crop-top);
+      width: var(--crop-width); height: var(--crop-height); max-height: none;
+    }
+    .viewer-count { font-size: .9rem; color: var(--soft-ink); }
+
+    @media (max-width: 52rem) {
+      .shell { width: min(100% - 2.5rem, 42rem); }
+      .header-inner { min-height: 4.35rem; }
+      .hero { grid-template-columns: 1fr; gap: 1.35rem; padding-block: 2.5rem 3rem; }
+      .hero-copy h1 { font-size: clamp(2.6rem, 8.7vw, 4.4rem); }
+      .hero-copy p { margin-top: .85rem; }
+      .hero-copy .pill { display: none; }
+      .berry-sprig { margin-block: .25rem -1.15rem; transform: scale(.72); transform-origin: left top; }
+      .hero-art .art-button { padding: .45rem; aspect-ratio: 1.04; }
+      .works { padding-block: 2rem 3.25rem; }
+    }
+    @media (max-width: 32rem) {
+      .shell { width: calc(100% - 1.7rem); }
+      .header-inner { gap: .75rem; }
+      .wordmark { gap: .45rem; font-size: 1.12rem; }
+      .wordmark::before { width: 1.65rem; height: 1.65rem; font-size: 1rem; }
+      .navigation { gap: .6rem; }
+      .navigation .pill { padding-inline: .7rem; font-size: .85rem; }
+      .nav-work { font-size: .85rem; }
+      .art-grid .art-button { padding: .25rem; border-radius: .7rem; }
+      .art-grid .caption { display: block; line-height: 1.45; }
+      .art-grid .caption span { display: block; font-size: .8rem; margin-top: .15rem; }
+      .art-button::after { width: 1.55rem; height: 1.55rem; bottom: .35rem; right: .35rem; }
+      .character, .commission { grid-template-columns: 1fr; }
+      .character { padding: 1rem; }
+      .commission { margin-bottom: 2.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top">灰灰草</a>
+      <nav class="navigation" aria-label="站内导航">
+        <a class="nav-work" href="#works">作品</a>
+        <a class="pill pill-full" href="#commission">联系约稿</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">角色插画<br><span>与甜点小世界</span></h1>
+        <p>Q 版角色、甜点场景与角色立绘</p>
+        <a class="pill pill-outline" href="#works">浏览作品</a>
+        <span class="berry-sprig" aria-hidden="true">
+          <span class="sprig-leaf sprig-leaf-first"></span>
+          <span class="sprig-leaf sprig-leaf-second"></span>
+          <span class="sprig-berry sprig-berry-left"></span>
+          <span class="sprig-berry sprig-berry-top"></span>
+          <span class="sprig-berry sprig-berry-right"></span>
+        </span>
+      </div>
+      <figure class="hero-art">
+        <button class="art-button" type="button" data-work="blueberry" aria-label="放大查看蓝莓茶会">
+          <img src="blueberry-tea-preview.png" data-original="blueberry-tea.png" decoding="async" width="2048" height="2048" alt="蓝发 Q 版角色站在蓝莓甜点、兔子和花朵之间">
+        </button>
+        <figcaption class="caption"><strong>蓝莓茶会</strong><span>Q 版角色与场景</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">精选作品</h2>
+      <div class="art-grid">
+        <figure class="warm">
+          <button class="art-button" type="button" data-work="citrus" aria-label="放大查看柑橘甜品屋">
+            <img src="citrus-dessert-house-preview.png" data-original="citrus-dessert-house.png" decoding="async" width="2048" height="2048" loading="lazy" alt="金发 Q 版角色与柑橘、猫咪和暖黄甜品屋">
+          </button>
+          <figcaption class="caption"><strong>柑橘甜品屋</strong><span>Q 版角色与场景</span></figcaption>
+        </figure>
+        <figure class="tea">
+          <button class="art-button" type="button" data-work="afternoon" aria-label="放大查看云朵下午茶">
+            <img src="cloud-afternoon-tea-preview.jpg" data-original="cloud-afternoon-tea.jpg" decoding="async" width="1206" height="1201" loading="lazy" alt="金发 Q 版角色坐在云朵上，周围是猫咪和层叠的下午茶点心">
+          </button>
+          <figcaption class="caption"><strong>云朵下午茶</strong><span>Q 版角色与场景</span></figcaption>
+        </figure>
+      </div>
+
+      <article class="character" aria-labelledby="character-title">
+        <div class="character-copy">
+          <h3 id="character-title">元气少女 · 多宝</h3>
+          <p>角色立绘与服装细节</p>
+          <button class="pill pill-outline" type="button" id="character-view" data-work="character">查看大图</button>
+        </div>
+        <button class="art-button" type="button" data-work="character" aria-label="放大查看角色立绘">
+          <img src="duobao-character-preview.png" data-original="duobao-character.png" decoding="async" width="1447" height="2048" loading="lazy" alt="米棕色画报排版中的金发少女全身立绘与局部特写">
+        </button>
+      </article>
+    </section>
+
+    <section class="commission" id="commission" aria-labelledby="commission-title">
+      <h2 id="commission-title">约稿咨询</h2>
+      <div>
+        <p class="contact">小红书：<strong>灰灰草</strong></p>
+        <p>咨询时可附上角色设定、参考图、用途和期望交付时间。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell"><span>灰灰草 · 插画作品集</span><a href="#top">回到顶部</a></div>
+  </footer>
+
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <div class="viewer-head">
+        <h2 id="viewer-title"></h2>
+        <button class="pill" type="button" id="viewer-close" autofocus>关闭</button>
+      </div>
+      <div class="viewer-views" role="group" aria-label="作品视图">
+        <button class="pill" type="button" data-view="0" aria-pressed="true">完整原图</button>
+        <button class="pill" type="button" data-view="1" aria-pressed="false"></button>
+        <button class="pill" type="button" data-view="2" aria-pressed="false"></button>
+      </div>
+      <div class="viewer-artwork" id="viewer-artwork">
+        <img class="viewer-image" id="viewer-image" alt="">
+      </div>
+      <div class="viewer-controls">
+        <button class="pill" type="button" id="viewer-prev">上一张</button>
+        <span class="viewer-count" id="viewer-count" aria-live="polite"></span>
+        <button class="pill" type="button" id="viewer-next">下一张</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const works = [
+      {
+        id: "blueberry", title: "蓝莓茶会",
+        details: [
+          { label: "垂耳兔", x: 210, y: 1115, size: 660 },
+          { label: "蓝色茶壶", x: 110, y: 650, size: 740 },
+        ],
+      },
+      {
+        id: "citrus", title: "柑橘甜品屋",
+        details: [
+          { label: "柑橘发饰", x: 555, y: 380, size: 730 },
+          { label: "猫咪甜品屋", x: 1090, y: 260, size: 760 },
+        ],
+      },
+      {
+        id: "afternoon", title: "云朵下午茶",
+        details: [
+          { label: "羽饰与光环", x: 385, y: 225, size: 430 },
+          { label: "层叠茶点", x: 725, y: 95, size: 435 },
+        ],
+      },
+      {
+        id: "character", title: "元气少女 · 多宝",
+        details: [
+          { label: "发饰特写", x: 530, y: 245, size: 620 },
+          { label: "裙装细节", x: 495, y: 745, size: 660 },
+        ],
+      },
+    ];
+    const artworkImages = new Map(works.map(({ id }) => [id, document.querySelector(`[data-work="${id}"] img`)]));
+    const viewer = document.querySelector(".viewer");
+    const viewerArtwork = document.querySelector("#viewer-artwork");
+    const viewerImage = document.querySelector("#viewer-image");
+    const viewButtons = [...document.querySelectorAll("[data-view]")];
+    const viewerTitle = document.querySelector("#viewer-title");
+    const viewerCount = document.querySelector("#viewer-count");
+    let activeWorkIndex = 0;
+    let opener = null;
+
+    function showView(viewIndex) {
+      const work = works[activeWorkIndex];
+      const art = artworkImages.get(work.id);
+      const detail = work.details[viewIndex - 1];
+      viewerArtwork.classList.toggle("is-detail", Boolean(detail));
+      viewerImage.alt = detail ? work.title + " · " + detail.label : art.alt;
+      viewButtons.forEach((button, index) => {
+        button.setAttribute("aria-pressed", String(index === viewIndex));
+      });
+      if (!detail) return;
+
+      const { x, y, size } = detail;
+      // Position and scale the original inside the square detail window.
+      viewerArtwork.style.setProperty("--crop-width", (Number(art.getAttribute("width")) / size * 100) + "%");
+      viewerArtwork.style.setProperty("--crop-height", (Number(art.getAttribute("height")) / size * 100) + "%");
+      viewerArtwork.style.setProperty("--crop-left", (-x / size * 100) + "%");
+      viewerArtwork.style.setProperty("--crop-top", (-y / size * 100) + "%");
+    }
+
+    function showWork(id) {
+      activeWorkIndex = works.findIndex(work => work.id === id);
+      const work = works[activeWorkIndex];
+      viewerImage.src = artworkImages.get(id).dataset.original;
+      viewerTitle.textContent = work.title;
+      viewerCount.textContent = (activeWorkIndex + 1) + " / " + works.length;
+      work.details.forEach((detail, index) => {
+        viewButtons[index + 1].textContent = detail.label;
+      });
+      showView(0);
+    }
+
+    function changeWork(offset) {
+      showWork(works[(activeWorkIndex + offset + works.length) % works.length].id);
+    }
+
+    viewButtons.forEach((button, index) => {
+      button.addEventListener("click", () => showView(index));
+    });
+
+    document.querySelectorAll("[data-work]").forEach(button => {
+      button.addEventListener("click", () => {
+        opener = button;
+        showWork(button.dataset.work);
+        viewer.showModal();
+      });
+    });
+    document.querySelector("#viewer-close").addEventListener("click", () => viewer.close());
+    document.querySelector("#viewer-prev").addEventListener("click", () => changeWork(-1));
+    document.querySelector("#viewer-next").addEventListener("click", () => changeWork(1));
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("close", () => {
+      viewerImage.removeAttribute("src");
+      opener?.focus();
+    });
+    viewer.addEventListener("keydown", event => {
+      const offsets = { ArrowLeft: -1, ArrowRight: 1 };
+      if (offsets[event.key]) {
+        event.preventDefault();
+        changeWork(offsets[event.key]);
+      }
+    });
+
+  </script>
+</body>
+</html>
